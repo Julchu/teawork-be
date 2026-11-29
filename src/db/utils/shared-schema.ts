@@ -11,6 +11,6 @@ export const requiredColumns = {
   publicId: uuid("public_id").defaultRandom().notNull(),
 };
 
-export type PrivateFields = "id" | "userId";
+export type PrivateFields = "id" | "userId" | "googleSub";
 
 export type AutomaticFields = "createdAt" | "updatedAt" | "deletedAt";
