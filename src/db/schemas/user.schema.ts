@@ -14,7 +14,9 @@ export const userTable = pgTable(
     ...requiredColumns,
     name: varchar({ length: 255 }).notNull(),
     email: varchar({ length: 255 }).unique().notNull(),
-    image: varchar({ length: 255 }),
+    // Google's stable account ID; null for seeded users until their first Google login links it.
+    googleSub: varchar("google_sub", { length: 255 }).unique(),
+    image: varchar({ length: 2048 }),
     preferences: jsonb()
       .$type<UserPreferences>()
       .default({
